@@ -1,0 +1,9 @@
+---
+const { review } = Astro.props;
+---
+<figure>
+  {review.photo && <img class="ph" src={review.photo} alt={review.photoAlt ?? 'Happy clients'} loading="lazy" />}
+  <h3>{review.title}</h3>
+  <blockquote>{review.text}</blockquote>
+  {review.author && <figcaption>{review.author}</figcaption>}
+</figure>

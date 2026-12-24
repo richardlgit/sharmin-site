@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import Review from '../components/Review.astro';
+import reviews from '../data/reviews.json';
+---
+<Base title="Client Reviews | Sharmin Lopes Realty" description="Read reviews from Sharmin Lopes' home buyers, sellers and landlords in the San Francisco Bay Area.">
+  <div class="w">
+    <div class="top"><a href="/"><img class="mark" src="/images/logo.webp" alt="Sharmin Lopes Realty" /></a></div>
+    <h2>Client Reviews</h2>
+    <div class="q all">
+      {reviews.map((r) => <Review review={r} />)}
+    </div>
+    <p><a class="b" href="/#contact">Contact Sharmin</a></p>
+  </div>
+</Base>

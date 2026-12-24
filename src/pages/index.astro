@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+import Review from '../components/Review.astro';
+import Social from '../components/Social.astro';
+import reviews from '../data/reviews.json';
+const featured = reviews.filter((r) => r.featured);
+---
+<Base title="Sharmin Lopes Realty" description="Sharmin Lopes of Intero Real Estate Services helps you buy and sell homes in Cupertino, San Jose and nearby Bay Area communities.">
+<div class="w hero"><h1><img class="mark" src="/images/logo.webp" alt="Sharmin Lopes Realty. Opening Doors. Creating Homes. Building Dreams." /></h1>
+<p class="cd"><a href="tel:+14088351861">(408) 835-1861</a><br /><a href="mailto:slopes@interorealestate.com">slopes@interorealestate.com</a></p>
+<Social /></div>
+<section id="buy"><div class="w two">
+<div><h2>Buying a home</h2><p>Start with what matters to you: budget, commute, schools and space. Then tour homes that fit.</p></div>
+<div><ul><li>Get pre-approved with a lender</li><li>Shortlist neighborhoods and tour</li><li>Make an offer, inspect and close</li></ul><a class="b" href="mailto:slopes@interorealestate.com?subject=Help%20me%20find%20a%20home">Tell Sharmin what you want</a></div>
+</div></section>
+<section id="sell" class="tint"><div class="w two">
+<div><h2>Selling your home</h2><p>A good sale starts with a realistic price and a home that shows well.</p></div>
+<div><ul><li>Review recent comparable sales</li><li>Prepare, photograph and list</li><li>Weigh offers and close</li></ul><a class="b" href="mailto:slopes@interorealestate.com?subject=What%20is%20my%20home%20worth%3F">Ask what your home is worth</a></div>
+</div></section>
+<section id="reviews"><div class="w"><div class="th"><h2>Client Testimonials</h2><span id="count"></span><button type="button" id="prev" aria-label="Previous testimonials">‹</button><button type="button" id="next" aria-label="More testimonials">›</button></div>
+<div class="q" id="q" tabindex="0" role="region" aria-label="Client testimonials">
+  {featured.map((r) => <Review review={r} />)}
+</div>
+<p style="margin-top:16px"><a class="b" href="/reviews/">See all reviews</a></p></div></section>
+<section id="contact"><div class="w">
+<h2>Talk with Sharmin</h2>
+<p>Phone <a href="tel:+14088351861">(408) 835-1861</a><br>Email <a href="mailto:slopes@interorealestate.com">slopes@interorealestate.com</a><br>Office: 10275 N De Anza Blvd, Cupertino, CA 95014</p>
+</div></section>
+</Base>
+<script>
+(function(){
+var q=document.getElementById('q'),timer;
+function go(d){
+var end=q.scrollWidth-q.clientWidth,x=q.scrollLeft+d*(q.clientWidth+18);
+if(d>0&&q.scrollLeft>=end-5)x=0;
+if(d<0&&q.scrollLeft<=5)x=end;
+q.scrollTo({left:x,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+}
+function arm(){clearInterval(timer);timer=setInterval(function(){if(!q.matches(':hover,:focus-within'))go(1)},60000)}
+document.getElementById('prev').onclick=function(){go(-1);arm()};
+document.getElementById('next').onclick=function(){go(1);arm()};
+['pointerdown','wheel','keydown','touchstart'].forEach(function(e){q.addEventListener(e,arm,{passive:true})});
+function count(){
+var cards=q.children,step=cards[0].offsetWidth+18;
+var n=Math.min(cards.length,Math.round((q.scrollLeft+q.clientWidth+18)/step));
+document.getElementById('count').textContent='('+n+'/'+cards.length+')';
+}
+q.addEventListener('scroll',count,{passive:true});
+addEventListener('resize',count);
+count();
+arm();
+})();
+</script>
